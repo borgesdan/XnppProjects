@@ -1,15 +1,16 @@
 {
   "name": "xnpp",
-  "version": "0.4.0",
+  "version": "0.6.0",
   "description": "A port of Microsoft XNA in C++",
   "homepage": "https://github.com/borgesdan/xnpp",
   "license": "MIT",
   "supports": "windows",
   "dependencies": [
+    "spdlog",
     "sdl3",
+    "bgfx",
     "libogg",
     "libvorbis",
-    "bgfx",
     {
       "name": "vcpkg-cmake",
       "host": true
@@ -24,10 +25,9 @@
       "description": "Build the XNPP Content Pipeline tool",
       "dependencies": [
         "nlohmann-json",
-        "stb",
         "pugixml",
         "freetype",
-        "ffmpeg"
+        "assimp"
       ]
     }
   }

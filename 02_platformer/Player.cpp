@@ -108,7 +108,7 @@ namespace Platformer {
 
 	void Player::ApplyPhysics(GameTime& gameTime)
 	{
-		const auto elapsed = static_cast<float>(gameTime.ElapsedGameTime().TotalSeconds());
+		const auto elapsed = static_cast<float>(gameTime.ElapsedGameTime.TotalSeconds());
 		const auto previousPosition = Position();
 				
 		velocity.X += movement * MoveAcceleration * elapsed;
@@ -144,7 +144,7 @@ namespace Platformer {
 				if (jumpTime == 0.0f)
 					jumpSound.Play();
 
-				jumpTime += (float)gameTime.ElapsedGameTime().TotalSeconds();
+				jumpTime += (float)gameTime.ElapsedGameTime.TotalSeconds();
 				sprite.PlayAnimation(jumpAnimation);
 			}
 			

@@ -1,8 +1,6 @@
 #pragma once
 
 #include <Xna/Framework.hpp>
-#include <Xna/Graphics.hpp>
-#include <Xna/Audio.hpp>
 #include "Circle.hpp"
 #include "Player.hpp"
 #include "Tile.hpp"
@@ -29,9 +27,9 @@ namespace Platformer {
 		void Draw(Xna::GameTime& gameTime, Xna::SpriteBatch& spriteBatch);
 
 	private:
-		Xna::Texture2D texture{ nullptr };
+		Xna::Texture2D texture{};
 		Xna::Vector2 origin{ 0 };
-		Xna::SoundEffect collectedSound{ nullptr };
+		Xna::SoundEffect collectedSound{};
 		Xna::Vector2 basePosition{ 0 };
 		float bounce{ 0 };
 		std::shared_ptr<Platformer::Level> level;

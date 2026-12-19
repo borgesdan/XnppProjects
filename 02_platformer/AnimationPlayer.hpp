@@ -3,7 +3,6 @@
 #include "Animation.hpp"
 #include <memory>
 #include <Xna/Framework.hpp>
-#include <Xna/Graphics.hpp>
 
 namespace Platformer {
 	struct AnimationPlayer {

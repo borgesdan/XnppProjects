@@ -1,5 +1,4 @@
 ﻿#include <Xna/Framework.hpp>
-#include <Xna/Graphics.hpp>
 
 using namespace std;
 using namespace Xna;
@@ -7,48 +6,49 @@ using namespace Xna;
 // Game1 class, standard XNA template, with its loading, update, and draw functions.
 class Game1 : public Game {
 public:
-    Game1() : Game() {
-        graphics = Xna::GraphicsDeviceManager(*this);
-        Content().RootDirectory("Content");
-    }
+	Game1() : Game(), graphics(this) {
+		Content()->RootDirectory("Content");
+	}
 
-    void Initialize() override {
-        base::Initialize();
-    }
+	void BeginRun() override {
+		graphics.Init();
+	}
 
-    void LoadContent() override {
-        spriteBatch = SpriteBatch(GraphicsDevice());
+	void Initialize() override {
+		base::Initialize();
+	}
 
-        base::LoadContent();
-    }
+	void LoadContent() override {
+		spriteBatch = SpriteBatch(*GraphicsDevice());
 
-    void Update(GameTime& gameTime) override {
+		base::LoadContent();
+	}
 
-        base::Update(gameTime);
-    }
+	void Update(GameTime& gameTime) override {
 
-    void Draw(GameTime& gameTime) override {
-        // Clears the screen with the classic XNA blue.
-        // Colors::CornflowerBlue can also be used.
-        graphics.GraphicsDevice()->Clear(Color::CornflowerBlue());
+		base::Update(gameTime);
+	}
 
-        base::Draw(gameTime);
-    }
+	void Draw(GameTime& gameTime) override {
+		graphics.GraphicsDevice()->Clear(Color::CornflowerBlue());
 
-private:
-    // GraphicsDeviceManager and SpriteBatch manage an internal pointer;
-    // thus, they can receive null, meaning the instance is not initialized.
-    GraphicsDeviceManager graphics = nullptr;
-    SpriteBatch spriteBatch = nullptr;
+		base::Draw(gameTime);
+	}
 
-    // To make the base function call explicit, C# style.
-    using base = Game;
+private:	
+	GraphicsDeviceManager graphics;
+	SpriteBatch spriteBatch{};
+
+	// To make the base function call explicit, C# style.
+	using base = Game;
 };
 
 int main()
 {
-    auto game1 = Game1();
-    game1.Run();
+	{
+		auto game1 = Game1();
+		game1.Run();
+	}
 
-    return 0;
+	return 0;
 }

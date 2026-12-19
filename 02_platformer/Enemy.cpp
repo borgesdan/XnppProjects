@@ -33,7 +33,7 @@ namespace Platformer {
 
 	void Enemy::Update(Xna::GameTime& gameTime)
 	{
-		const auto elapsed = gameTime.ElapsedGameTime().TotalSeconds();
+		const auto elapsed = gameTime.ElapsedGameTime.TotalSeconds();
 		
 		const auto posX = Position().X + localBounds.Width / 2 * (int)direction;
 		const auto tileX = static_cast<int>(std::floor(posX / Tile::Width)) - (int)direction;
@@ -41,7 +41,7 @@ namespace Platformer {
 
 		if (waitTime > 0)
 		{
-			waitTime = std::max(0.0f, waitTime - static_cast<float>(gameTime.ElapsedGameTime().TotalSeconds()));
+			waitTime = std::max(0.0f, waitTime - static_cast<float>(gameTime.ElapsedGameTime.TotalSeconds()));
 			if (waitTime <= 0.0f) {
 				direction = (FaceDirection)(-(int)direction);
 			}
@@ -64,7 +64,7 @@ namespace Platformer {
 	void Enemy::Draw(GameTime& gameTime, SpriteBatch& spriteBatch) {		
 		if (!Level()->Player()->IsAlive() ||
 			Level()->ReachedExit() ||
-			Level()->TimeRemaining() == CSharp::TimeSpan::Zero() ||
+			Level()->TimeRemaining() == TimeSpan::Zero() ||
 			waitTime > 0)
 		{
 			sprite.PlayAnimation(idleAnimation);

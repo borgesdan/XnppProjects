@@ -6,17 +6,16 @@
 #include "RectangleExtensions.hpp"
 
 using namespace Xna;
-using namespace CSharp;
 
 namespace Platformer {
-	std::shared_ptr<Level> Level::Create(Xna::GameServiceContainer const& serviceProvider, std::ifstream& fileStream, int levelIndex) {
+	std::shared_ptr<Level> Level::Create(Xna::GameServiceContainer* serviceProvider, std::ifstream& fileStream, int levelIndex) {
 		auto level = std::shared_ptr<Level>(new Level());
 		level->Initialize(serviceProvider, fileStream, levelIndex);
 
 		return level;
 	}
 
-	void Level::Initialize(Xna::GameServiceContainer const& serviceProvider, std::ifstream& fileStream, int levelIndex)
+	void Level::Initialize(Xna::GameServiceContainer* serviceProvider, std::ifstream& fileStream, int levelIndex)
 	{
 		content = ContentManager(serviceProvider, "Content");
 		timeRemaining = TimeSpan::FromMinutes(2.0);
@@ -75,7 +74,7 @@ namespace Platformer {
 		{
 			// Blank space
 		case '.':
-			return Tile(nullptr, TileCollision::Passable);
+			return Tile({}, TileCollision::Passable);
 
 			// Exit
 		case 'X':
@@ -142,7 +141,7 @@ namespace Platformer {
 		start = RectangleExtensions::GetBottomCenter(GetBounds(x, y));
 		player = std::make_shared<Platformer::Player>(shared_from_this(), start);
 
-		return Tile(nullptr, TileCollision::Passable);
+		return Tile({}, TileCollision::Passable);
 	}
 
 	Tile Level::LoadExitTile(int x, int y)
@@ -160,7 +159,7 @@ namespace Platformer {
 		const auto position = RectangleExtensions::GetBottomCenter(GetBounds(x, y));
 		enemies.push_back(std::make_shared<Enemy>(shared_from_this(), position, spriteSet));
 
-		return Tile(nullptr, TileCollision::Passable);
+		return Tile({}, TileCollision::Passable);
 	}
 
 	Tile Level::LoadGemTile(int x, int y)
@@ -168,7 +167,7 @@ namespace Platformer {
 		const auto position = GetBounds(x, y).Center();
 		gems.push_back(std::make_shared<Gem>(shared_from_this(), Vector2(position.X, position.Y)));
 
-		return Tile(nullptr, TileCollision::Passable);
+		return Tile({}, TileCollision::Passable);
 	}
 
 	TileCollision Level::GetCollision(int x, int y)
@@ -202,14 +201,14 @@ namespace Platformer {
 		}
 		else if (ReachedExit())
 		{
-			auto seconds = static_cast<int64_t>(std::round(gameTime.ElapsedGameTime().TotalSeconds() * 100.0f));
+			auto seconds = static_cast<int64_t>(std::round(gameTime.ElapsedGameTime.TotalSeconds() * 100.0f));
 			seconds = std::min(seconds, static_cast<int64_t>(std::ceil(TimeRemaining().TotalSeconds())));
-			timeRemaining = timeRemaining - CSharp::TimeSpan::FromSeconds(seconds);
+			timeRemaining = timeRemaining - TimeSpan::FromSeconds(seconds);
 			score += seconds * PointsPerSecond;
 		}
 		else
 		{
-			timeRemaining = timeRemaining - gameTime.ElapsedGameTime();
+			timeRemaining = timeRemaining - gameTime.ElapsedGameTime;
 			Player()->Update(gameTime, keyboardState, gamePadState, orientation);
 			UpdateGems(gameTime);
 
@@ -226,8 +225,8 @@ namespace Platformer {
 			}
 		}
 
-		if (timeRemaining < CSharp::TimeSpan::Zero())
-			timeRemaining = CSharp::TimeSpan::Zero();
+		if (timeRemaining < TimeSpan::Zero())
+			timeRemaining = TimeSpan::Zero();
 	}
 
 	void Level::UpdateGems(Xna::GameTime& gameTime)
@@ -310,7 +309,7 @@ namespace Platformer {
 			for (size_t x = 0; x < Width(); ++x)
 			{				
 				auto& texture = tiles[x][y].Texture;
-				if (texture != nullptr)
+				if (texture.GetImpl())
 				{
 					auto position = Vector2(x, y) * Tile::Size;
 					spriteBatch.Draw(texture, position, Color::White());

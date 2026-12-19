@@ -1,6 +1,6 @@
 #pragma once
 
-#include <Xna/Graphics.hpp>
+#include <Xna/Framework.hpp>
 
 namespace Platformer {    
     enum class TileCollision {

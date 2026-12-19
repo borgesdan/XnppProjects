@@ -4,9 +4,6 @@
 #include "AnimationPlayer.hpp"
 #include <memory>
 #include <Xna/Framework.hpp>
-#include <Xna/Graphics.hpp>
-#include <Xna/Input.hpp>
-#include <Xna/Audio.hpp>
 
 namespace Platformer {
 	class Level;
@@ -53,9 +50,9 @@ namespace Platformer {
 		std::shared_ptr<Animation> dieAnimation;
 		Xna::SpriteEffects flip{ Xna::SpriteEffects::None };
 		AnimationPlayer sprite;
-		Xna::SoundEffect killedSound{ nullptr };
-		Xna::SoundEffect jumpSound{ nullptr };
-		Xna::SoundEffect fallSound{ nullptr };
+		Xna::SoundEffect killedSound{};
+		Xna::SoundEffect jumpSound{};
+		Xna::SoundEffect fallSound{};
 		std::shared_ptr<Platformer::Level> level;
 		bool isAlive{ false };
 		float previousBottom{ 0 };

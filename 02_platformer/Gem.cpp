@@ -22,7 +22,7 @@ namespace Platformer {
 		constexpr auto BounceRate = 3.0f;
 		constexpr auto BounceSync = -0.75f;
 		   
-		const auto t = gameTime.TotalGameTime().TotalSeconds() * BounceRate + Position().X * BounceSync;
+		const auto t = gameTime.TotalGameTime.TotalSeconds() * BounceRate + Position().X * BounceSync;
 		bounce = std::sin(t) * BounceHeight * texture.Height();
 	}
 
@@ -32,6 +32,6 @@ namespace Platformer {
 
 	void Gem::Draw(Xna::GameTime& gameTime, Xna::SpriteBatch& spriteBatch)
 	{		
-		spriteBatch.Draw(texture, Position(), Color, std::nullopt, 0.0f, origin, 1.0f, Xna::SpriteEffects::None, 0.0f);
+		spriteBatch.Draw(texture, Position(), Color, nullptr, 0.0f, origin, 1.0f, Xna::SpriteEffects::None, 0.0f);
 	}
 }

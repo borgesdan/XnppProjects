@@ -1,11 +1,7 @@
 ﻿// LocalProject.cpp : Defines the entry point for the application.
 //
 
-#include <Xna/Framework.hpp>
-#include <Xna/Graphics.hpp>
-#include <Xna/Media.hpp>
-#include <Xna/Audio.hpp>
-#include <Xna/Input.hpp>
+#include <Xna/Framework/Framework.hpp>
 
 #include "Level.hpp"
 #include "Enemy.hpp"
@@ -14,15 +10,17 @@
 
 using namespace std;
 using namespace Xna;
-using namespace Xna::CSharp;
 
 namespace Platformer {
 	class Game1 : public Game {
 		using base = Game;
 	public:
-		Game1() : Game() {
-			graphics = Xna::GraphicsDeviceManager(*this);
-			Content().RootDirectory("Content");
+		Game1() : Game(), graphics(this) {			
+			Content()->RootDirectory("Content");
+		}
+
+		void BeginRun() override {
+			graphics.Init();
 		}
 
 		void Initialize() override {
@@ -30,15 +28,15 @@ namespace Platformer {
 		}
 
 		void LoadContent() override {
-			spriteBatch = SpriteBatch(GraphicsDevice());
+			spriteBatch = SpriteBatch(*GraphicsDevice());
 
-			hudFont = Content().Load<SpriteFont>("Fonts/Hud");
-			winOverlay = Content().Load<Texture2D>("Overlays/you_win");
-			loseOverlay = Content().Load<Texture2D>("Overlays/you_lose");
-			diedOverlay = Content().Load<Texture2D>("Overlays/you_died");
+			hudFont = Content()->Load<SpriteFont>("Fonts/Hud");
+			winOverlay = Content()->Load<Texture2D>("Overlays/you_win");
+			loseOverlay = Content()->Load<Texture2D>("Overlays/you_lose");
+			diedOverlay = Content()->Load<Texture2D>("Overlays/you_died");
 
 			MediaPlayer::IsRepeating(true);
-			MediaPlayer::Play(Content().Load<Song>("Sounds/Music"));
+			MediaPlayer::Play(Content()->Load<Song>("Sounds/Music"));
 
 			LoadNextLevel();
 
@@ -73,12 +71,12 @@ namespace Platformer {
 		void DrawShadowedString(SpriteFont const& font, std::string const& value, Vector2 const& position, Color const& color);
 
 	private:
-		GraphicsDeviceManager graphics = nullptr;
-		SpriteBatch spriteBatch = nullptr;
-		SpriteFont hudFont = nullptr;
-		Texture2D winOverlay = nullptr;
-		Texture2D loseOverlay = nullptr;
-		Texture2D diedOverlay = nullptr;
+		GraphicsDeviceManager graphics;
+		SpriteBatch spriteBatch{};
+		SpriteFont hudFont{};
+		Texture2D winOverlay{};
+		Texture2D loseOverlay{};
+		Texture2D diedOverlay{};
 		int levelIndex{ -1 };
 		std::shared_ptr<Level> level;
 		bool wasContinuePressed{false};
@@ -97,7 +95,7 @@ namespace Platformer {
 	}
 
 	void Game1::DrawHud() {
-		const auto viewport = GraphicsDevice().Viewport();
+		const auto viewport = GraphicsDevice()->Viewport();
 
 		const auto titleSafeArea = viewport.Bounds(); //TitleSafeArea
 		const auto hudLocation = Vector2(titleSafeArea.X, titleSafeArea.Y);
@@ -119,7 +117,7 @@ namespace Platformer {
 		const auto timeHeight = hudFont.MeasureString(timeString).Y;
 		DrawShadowedString(hudFont, "SCORE: " + std::to_string(level->Score()), hudLocation + Vector2(0.0f, timeHeight * 1.2f), Color::Yellow());
 		
-		Texture2D status = nullptr;
+		std::optional<Texture2D> status{};
 		if (level->TimeRemaining() == TimeSpan::Zero())
 		{
 			if (level->ReachedExit())
@@ -136,10 +134,10 @@ namespace Platformer {
 			status = diedOverlay;
 		}
 
-		if (status != nullptr)
+		if (status)
 		{
-			const auto statusSize = Vector2(status.Width(), status.Height());
-			spriteBatch.Draw(status, center - statusSize / 2, Color::White());
+			const auto statusSize = Vector2(status->Width(), status->Height());
+			spriteBatch.Draw(*status, center - statusSize / 2, Color::White());
 		}
 	}
 

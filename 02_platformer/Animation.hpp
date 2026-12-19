@@ -1,6 +1,6 @@
 #pragma once
 
-#include <Xna/Graphics.hpp>
+#include <Xna/Framework/Graphics/Graphics.hpp>
 
 namespace Platformer {
 	class Animation {

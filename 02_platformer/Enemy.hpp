@@ -1,7 +1,7 @@
 #pragma once
 
 #include <Xna/Framework.hpp>
-#include <Xna/Graphics.hpp>
+
 #include "Level.hpp"
 #include "Animation.hpp"
 #include "AnimationPlayer.hpp"

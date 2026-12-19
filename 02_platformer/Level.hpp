@@ -1,10 +1,7 @@
 #pragma once
 
 #include <Xna/Framework.hpp>
-#include <Xna/Graphics.hpp>
-#include <Xna/Audio.hpp>
-#include <Xna/Content.hpp>
-#include <Xna/Input.hpp>
+
 #include <Xna/CSharp/TimeSpan.hpp>
 #include <fstream>
 #include <filesystem>
@@ -18,13 +15,13 @@
 namespace Platformer {
 	class Level : public std::enable_shared_from_this<Level> {
 	public:
-		inline std::shared_ptr<Platformer::Player> Player() { return player; }
-		inline int Score() const { return score; }
-		inline bool ReachedExit() const { return reachedExit; }
-		inline Xna::CSharp::TimeSpan TimeRemaining() const { return timeRemaining; }
-		inline Xna::ContentManager Content() const { return content; }
+		std::shared_ptr<Platformer::Player> Player() { return player; }
+		int Score() const { return score; }
+		bool ReachedExit() const { return reachedExit; }
+		Xna::TimeSpan TimeRemaining() const { return timeRemaining; }
+		Xna::ContentManager& Content() { return content; }
 
-		static std::shared_ptr<Level> Create(Xna::GameServiceContainer const& serviceProvider, std::ifstream& fileStream, int levelIndex);
+		static std::shared_ptr<Level> Create(Xna::GameServiceContainer* serviceProvider, std::ifstream& fileStream, int levelIndex);
 
 		TileCollision GetCollision(int x, int y);
 		inline Xna::Rectangle GetBounds(int x, int y) const { return Xna::Rectangle(x * Tile::Width, y * Tile::Height, Tile::Width, Tile::Height); }
@@ -40,7 +37,7 @@ namespace Platformer {
 
 	private:
 		Level();		
-		void Initialize(Xna::GameServiceContainer const& serviceProvider, std::ifstream& fileStream, int levelIndex);
+		void Initialize(Xna::GameServiceContainer* serviceProvider, std::ifstream& fileStream, int levelIndex);
 		void LoadTiles(std::ifstream& fileStream);
 		Tile LoadTile(char tileType, int x, int y);
 		Tile LoadTile(std::filesystem::path const& name, TileCollision collision);
@@ -73,10 +70,10 @@ namespace Platformer {
 		std::vector< std::shared_ptr<Enemy>> enemies;
 		Xna::Vector2 start{};
 		Xna::Point exit{ InvalidPosition };
-		Xna::ContentManager content{ nullptr };
-		Xna::CSharp::TimeSpan timeRemaining{};
+		Xna::ContentManager content{nullptr};
+		Xna::TimeSpan timeRemaining{};
 		bool reachedExit{ false };
 		int score{ 0 };
-		Xna::SoundEffect exitReachedSound = nullptr;
+		Xna::SoundEffect exitReachedSound{};
 	};
 }

@@ -14,11 +14,11 @@ namespace Platformer {
 		time = 0.0f;
 	}
 
-	void AnimationPlayer::Draw(Xna::GameTime& gameTime, Xna::SpriteBatch& spriteBatch, Xna::Vector2 const& position, Xna::SpriteEffects const& spriteEffects) {
+	void AnimationPlayer::Draw(GameTime& gameTime, Xna::SpriteBatch& spriteBatch, Xna::Vector2 const& position, Xna::SpriteEffects const& spriteEffects) {
         if (Animation() == nullptr)
             throw std::runtime_error("No animation is currently playing.");
         
-        time += (float)gameTime.ElapsedGameTime().TotalSeconds();
+        time += (float)gameTime.ElapsedGameTime.TotalSeconds();
         
         while (time > Animation()->FrameTime())
         {
@@ -37,6 +37,6 @@ namespace Platformer {
 
         // Draw the current frame.
         //spriteBatch.Draw(Animation()->Texture(), position, source, Color::White(), 0.0f, Origin(), 1.0f, spriteEffects, 0.0f);
-        spriteBatch.Draw(Animation()->Texture(), position, Color::White(), source, 0, Origin(), 1, spriteEffects, 0);
+        spriteBatch.Draw(Animation()->Texture(), position, Color::White(), &source, 0, Origin(), 1, spriteEffects, 0);
 	}
 }
