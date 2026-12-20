@@ -6,12 +6,8 @@ using namespace Xna;
 // Game1 class, standard XNA template, with its loading, update, and draw functions.
 class Game1 : public Game {
 public:
-	Game1() : Game(), graphics(this) {
+	Game1() : Game(), graphics(this, Window(), Services()) {
 		Content()->RootDirectory("Content");
-	}
-
-	void BeginRun() override {
-		graphics.Init();
 	}
 
 	void Initialize() override {
@@ -25,7 +21,6 @@ public:
 	}
 
 	void Update(GameTime& gameTime) override {
-
 		base::Update(gameTime);
 	}
 

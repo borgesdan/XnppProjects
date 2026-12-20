@@ -1,7 +1,4 @@
-﻿// LocalProject.cpp : Defines the entry point for the application.
-//
-
-#include <Xna/Framework/Framework.hpp>
+﻿#include <Xna/Framework/Framework.hpp>
 
 #include "Level.hpp"
 #include "Enemy.hpp"
@@ -15,12 +12,8 @@ namespace Platformer {
 	class Game1 : public Game {
 		using base = Game;
 	public:
-		Game1() : Game(), graphics(this) {			
+		Game1() : Game(), graphics(this, Window(), Services()) {
 			Content()->RootDirectory("Content");
-		}
-
-		void BeginRun() override {
-			graphics.Init();
 		}
 
 		void Initialize() override {
@@ -45,7 +38,7 @@ namespace Platformer {
 
 		void Update(Xna::GameTime& gameTime) override {
 
-			HandleInput();			
+			HandleInput();
 			level->Update(gameTime, keyboardState, gamePadState, Window()->CurrentOrientation());
 
 			base::Update(gameTime);
@@ -62,7 +55,7 @@ namespace Platformer {
 
 			base::Draw(gameTime);
 		}
-	
+
 	private:
 		void HandleInput();
 		void LoadNextLevel();
@@ -79,12 +72,12 @@ namespace Platformer {
 		Texture2D diedOverlay{};
 		int levelIndex{ -1 };
 		std::shared_ptr<Level> level;
-		bool wasContinuePressed{false};
+		bool wasContinuePressed{ false };
 
 		static constexpr TimeSpan WarningTime = TimeSpan::FromSeconds(30.0);
 
 		GamePadState gamePadState{};
-		KeyboardState keyboardState{};		
+		KeyboardState keyboardState{};
 
 		static constexpr int numberOfLevels = 3;
 	};
@@ -101,11 +94,11 @@ namespace Platformer {
 		const auto hudLocation = Vector2(titleSafeArea.X, titleSafeArea.Y);
 		const auto center = Vector2(titleSafeArea.X + titleSafeArea.Width / 2.0f,
 			titleSafeArea.Y + titleSafeArea.Height / 2.0f);
-		
+
 		const std::string timeString = "TIME: " + std::to_string(level->TimeRemaining().Minutes()) + ":" + std::to_string(level->TimeRemaining().Seconds());
 		Color timeColor{};
-		
-		if (level->TimeRemaining() > WarningTime ||	level->ReachedExit() ||	static_cast<int>(level->TimeRemaining().TotalSeconds()) % 2 == 0) {
+
+		if (level->TimeRemaining() > WarningTime || level->ReachedExit() || static_cast<int>(level->TimeRemaining().TotalSeconds()) % 2 == 0) {
 			timeColor = Color::Yellow();
 		}
 		else {
@@ -113,10 +106,10 @@ namespace Platformer {
 		}
 
 		DrawShadowedString(hudFont, timeString, hudLocation, timeColor);
-		
+
 		const auto timeHeight = hudFont.MeasureString(timeString).Y;
 		DrawShadowedString(hudFont, "SCORE: " + std::to_string(level->Score()), hudLocation + Vector2(0.0f, timeHeight * 1.2f), Color::Yellow());
-		
+
 		std::optional<Texture2D> status{};
 		if (level->TimeRemaining() == TimeSpan::Zero())
 		{
@@ -148,12 +141,12 @@ namespace Platformer {
 
 	void Game1::LoadNextLevel() {
 		levelIndex = (levelIndex + 1) % numberOfLevels;
-				
+
 		if (level != nullptr)
 			level = nullptr; //Dispose()
-		
+
 		std::string levelPath = std::format("Content/Levels/{0}.txt", std::to_string(levelIndex));
-		auto fileStream = ifstream(levelPath);	
+		auto fileStream = ifstream(levelPath);
 
 		if (fileStream.bad())
 			throw std::runtime_error("Cannot open level path.");
@@ -162,17 +155,17 @@ namespace Platformer {
 		fileStream.close();
 	}
 
-	void Game1::HandleInput() {		
+	void Game1::HandleInput() {
 		keyboardState = Keyboard::GetState();
 		gamePadState = GamePad::GetState(PlayerIndex::One);
-				
+
 		if (gamePadState.Buttons().Back() == ButtonState::Pressed)
 			Exit();
 
 		const auto continuePressed =
 			keyboardState.IsKeyDown(Keys::Space) ||
 			gamePadState.IsButtonDown(Buttons::A);
-		
+
 		if (!wasContinuePressed && continuePressed)
 		{
 			if (!level->Player()->IsAlive())
@@ -194,10 +187,11 @@ namespace Platformer {
 
 
 int main()
-{	
-	auto game1 = Platformer::Game1();
-	game1.Run();
-	//game1 = nullptr;
+{
+	{
+		auto game1 = Platformer::Game1();
+		game1.Run();		
+	}
 
 	return 0;
 }

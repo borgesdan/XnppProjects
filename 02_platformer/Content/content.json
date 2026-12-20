@@ -118,6 +118,11 @@
         "Importer": "TextureImporter",
         "Processor": "TextureProcessor"
       },
+	   {
+        "Include": "Tiles\\BlockA10.png",
+        "Importer": "TextureImporter",
+        "Processor": "TextureProcessor"
+      },
       {
         "Include": "Tiles\\Platform.png",
         "Importer": "TextureImporter",
