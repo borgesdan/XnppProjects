@@ -8,13 +8,18 @@ endif()
 
 project ("XnppProjects")
 
-option(BUILD_BLANK_PROJECT "Build blank project" ON)
-option(BUILD_PLATFORMER_PROJECT "Build platformer project" ON)
+option(BUILD_BLANK "Build blank project" ON)
+option(BUILD_PLATFORMER "Build platformer project" ON)
+option(BUILD_AIMING "Build aiming project" ON)
 
-if (BUILD_BLANK_PROJECT)
+if (BUILD_BLANK)
 	add_subdirectory("01_blank_project")
 endif()
 
-if (BUILD_PLATFORMER_PROJECT)
+if (BUILD_PLATFORMER)
 	add_subdirectory("02_platformer")
+endif()
+
+if (BUILD_AIMING)
+	add_subdirectory("03_aiming")
 endif()

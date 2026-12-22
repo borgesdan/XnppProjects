@@ -2,6 +2,8 @@
 Example projects for the **Xnpp (XN++)** library.
 [https://github.com/borgesdan/xnpp](https://github.com/borgesdan/xnpp)
 
+The projects are based on https://github.com/SimonDarksideJ/XNAGameStudioZips
+
 These projects were created using the **Visual Studio 2022 CMake template**.
 
 ## Technologies Used

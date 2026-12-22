@@ -1,0 +1,12 @@
+{
+  "ItemGroups": {
+    "CompileItems": [
+      {
+        "Include": "cat.tga"
+      },
+      {
+        "Include": "spotlight.png"        
+      } 
+    ]
+  }
+}
