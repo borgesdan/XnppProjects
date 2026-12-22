@@ -1,0 +1,164 @@
+{
+  "ItemGroups": {
+    "CompileItems": [
+      {
+        "Include": "Sprites\\Gem.png"
+      },
+      {
+        "Include": "Sprites\\MonsterA\\Idle.png",
+        "Name": "MonsterA\\Idle"
+      },
+      {
+        "Include": "Sprites\\MonsterA\\Run.png",
+		"Importer": "Texture2DImporter",
+        "Processor": "Texture2DProcessor"
+      },
+      {
+        "Include": "Sprites\\MonsterB\\Idle.png",
+        "Name": "MonsterB\\Idle"
+      },
+      {
+        "Include": "Sprites\\MonsterB\\Run.png"
+      },
+      {
+        "Include": "Sprites\\MonsterC\\Idle.png"
+      },
+      {
+        "Include": "Sprites\\MonsterC\\Run.png"
+      },
+      {
+        "Include": "Sprites\\MonsterD\\Idle.png"
+      },
+      {
+        "Include": "Sprites\\MonsterD\\Run.png"
+      },
+      {
+        "Include": "Sprites\\Player\\Celebrate.png"
+      },
+      {
+        "Include": "Sprites\\Player\\Die.png"
+      },
+      {
+        "Include": "Sprites\\Player\\Idle.png"
+      },
+      {
+        "Include": "Sprites\\Player\\Jump.png"
+      },
+      {
+        "Include": "Sprites\\Player\\Run.png"
+      },
+      {
+        "Include": "Tiles\\BlockA0.png"
+      },
+      {
+        "Include": "Tiles\\BlockA1.png"
+      },
+      {
+        "Include": "Tiles\\BlockA2.png"
+      },
+      {
+        "Include": "Tiles\\BlockA3.png"
+      },
+      {
+        "Include": "Tiles\\BlockA4.png"
+      },
+      {
+        "Include": "Tiles\\BlockA5.png"
+      },
+      {
+        "Include": "Tiles\\BlockA6.png"
+      },
+      {
+        "Include": "Tiles\\BlockB0.png"
+      },
+      {
+        "Include": "Tiles\\BlockB1.png"
+      },
+      {
+        "Include": "Tiles\\Platform.png"
+      },
+      {
+        "Include": "Backgrounds\\Layer0_0.png"
+      },
+      {
+        "Include": "Backgrounds\\Layer0_1.png"
+      },
+      {
+        "Include": "Backgrounds\\Layer0_2.png"
+      },
+      {
+        "Include": "Backgrounds\\Layer1_0.png"
+      },
+      {
+        "Include": "Backgrounds\\Layer1_1.png"
+      },
+      {
+        "Include": "Backgrounds\\Layer1_2.png"
+      },
+      {
+        "Include": "Backgrounds\\Layer2_0.png"
+      },
+      {
+        "Include": "Backgrounds\\Layer2_1.png"
+      },
+      {
+        "Include": "Backgrounds\\Layer2_2.png"
+      },
+      {
+        "Include": "Overlays\\you_died.png"
+      },
+      {
+        "Include": "Overlays\\you_lose.png"
+      },
+      {
+        "Include": "Overlays\\you_win.png"
+      },
+      {
+        "Include": "Tiles\\Exit.png"
+      },
+	   {
+        "Include": "Sounds\\GemCollected.wav",
+        "Importer": "WavImporter",
+        "Processor": "SoundEffectProcessor"
+      },
+      {
+        "Include": "Sounds\\ExitReached.wav"     
+      },     
+      {
+        "Include": "Sounds\\MonsterKilled.wav"    
+      },
+      {
+        "Include": "Sounds\\Music.ogg"    
+      },
+      {
+        "Include": "Sounds\\PlayerFall.wav"     
+      },
+      {
+        "Include": "Sounds\\PlayerJump.wav"    
+      },
+      {
+        "Include": "Sounds\\PlayerKilled.wav"    
+      },
+      {
+        "Include": "Sounds\\Powerup.wav" 
+      },
+      {
+        "Include": "Fonts\\Hud.spritefont"
+      }
+    ],
+    "NoneItems": [
+      {
+        "Include": "Levels\\0.txt",
+        "CopyToOutputDirectory": "PreserveNewest"
+      },
+      {
+        "Include": "Levels\\2.txt",
+        "CopyToOutputDirectory": "PreserveNewest"
+      },
+      {
+        "Include": "Levels\\1.txt",
+        "CopyToOutputDirectory": "PreserveNewest"
+      }
+    ]
+  }
+}

@@ -2,241 +2,148 @@
   "ItemGroups": {
     "CompileItems": [
       {
-        "Include": "Sprites\\Gem.png",
-        "Importer": "TextureImporter",
-        "Processor": "TextureProcessor"
+        "Include": "Sprites\\Gem.png"
       },
       {
         "Include": "Sprites\\MonsterA\\Idle.png",
-        "Name": "MonsterA\\Idle",
-        "Importer": "TextureImporter",
-        "Processor": "TextureProcessor"
+        "Name": "MonsterA\\Idle"
       },
       {
         "Include": "Sprites\\MonsterA\\Run.png",
-        "Importer": "TextureImporter",
-        "Processor": "TextureProcessor"
+		"Importer": "Texture2DImporter",
+        "Processor": "Texture2DProcessor"
       },
       {
         "Include": "Sprites\\MonsterB\\Idle.png",
-        "Name": "MonsterB\\Idle",
-        "Importer": "TextureImporter",
-        "Processor": "TextureProcessor"
+        "Name": "MonsterB\\Idle"
       },
       {
-        "Include": "Sprites\\MonsterB\\Run.png",
-        "Importer": "TextureImporter",
-        "Processor": "TextureProcessor"
+        "Include": "Sprites\\MonsterB\\Run.png"
       },
       {
-        "Include": "Sprites\\MonsterC\\Idle.png",
-        "Importer": "TextureImporter",
-        "Processor": "TextureProcessor"
+        "Include": "Sprites\\MonsterC\\Idle.png"
       },
       {
-        "Include": "Sprites\\MonsterC\\Run.png",
-        "Importer": "TextureImporter",
-        "Processor": "TextureProcessor"
+        "Include": "Sprites\\MonsterC\\Run.png"
       },
       {
-        "Include": "Sprites\\MonsterD\\Idle.png",        
-        "Importer": "TextureImporter",
-        "Processor": "TextureProcessor"
+        "Include": "Sprites\\MonsterD\\Idle.png"
       },
       {
-        "Include": "Sprites\\MonsterD\\Run.png",         
-        "Importer": "TextureImporter",
-        "Processor": "TextureProcessor"
+        "Include": "Sprites\\MonsterD\\Run.png"
       },
       {
-        "Include": "Sprites\\Player\\Celebrate.png",
-        "Importer": "TextureImporter",
-        "Processor": "TextureProcessor"
+        "Include": "Sprites\\Player\\Celebrate.png"
       },
       {
-        "Include": "Sprites\\Player\\Die.png",
-        "Importer": "TextureImporter",
-        "Processor": "TextureProcessor"
+        "Include": "Sprites\\Player\\Die.png"
       },
       {
-        "Include": "Sprites\\Player\\Idle.png",
-        "Importer": "TextureImporter",
-        "Processor": "TextureProcessor"
+        "Include": "Sprites\\Player\\Idle.png"
       },
       {
-        "Include": "Sprites\\Player\\Jump.png",
-        "Importer": "TextureImporter",
-        "Processor": "TextureProcessor"
+        "Include": "Sprites\\Player\\Jump.png"
       },
       {
-        "Include": "Sprites\\Player\\Run.png",
-        "Importer": "TextureImporter",
-        "Processor": "TextureProcessor"
+        "Include": "Sprites\\Player\\Run.png"
       },
       {
-        "Include": "Tiles\\BlockA0.png",
-        "Importer": "TextureImporter",
-        "Processor": "TextureProcessor"
+        "Include": "Tiles\\BlockA0.png"
       },
       {
-        "Include": "Tiles\\BlockA1.png",
-        "Importer": "TextureImporter",
-        "Processor": "TextureProcessor"
+        "Include": "Tiles\\BlockA1.png"
       },
       {
-        "Include": "Tiles\\BlockA2.png",
-        "Importer": "TextureImporter",
-        "Processor": "TextureProcessor"
+        "Include": "Tiles\\BlockA2.png"
       },
       {
-        "Include": "Tiles\\BlockA3.png",
-        "Importer": "TextureImporter",
-        "Processor": "TextureProcessor"
+        "Include": "Tiles\\BlockA3.png"
       },
       {
-        "Include": "Tiles\\BlockA4.png",
-        "Importer": "TextureImporter",
-        "Processor": "TextureProcessor"
+        "Include": "Tiles\\BlockA4.png"
       },
       {
-        "Include": "Tiles\\BlockA5.png",
-        "Importer": "TextureImporter",
-        "Processor": "TextureProcessor"
+        "Include": "Tiles\\BlockA5.png"
       },
       {
-        "Include": "Tiles\\BlockA6.png",
-        "Importer": "TextureImporter",
-        "Processor": "TextureProcessor"
+        "Include": "Tiles\\BlockA6.png"
       },
       {
-        "Include": "Tiles\\BlockB0.png",
-        "Importer": "TextureImporter",
-        "Processor": "TextureProcessor"
+        "Include": "Tiles\\BlockB0.png"
       },
       {
-        "Include": "Tiles\\BlockB1.png",
-        "Importer": "TextureImporter",
-        "Processor": "TextureProcessor"
+        "Include": "Tiles\\BlockB1.png"
+      },
+      {
+        "Include": "Tiles\\Platform.png"
+      },
+      {
+        "Include": "Backgrounds\\Layer0_0.png"
+      },
+      {
+        "Include": "Backgrounds\\Layer0_1.png"
+      },
+      {
+        "Include": "Backgrounds\\Layer0_2.png"
+      },
+      {
+        "Include": "Backgrounds\\Layer1_0.png"
+      },
+      {
+        "Include": "Backgrounds\\Layer1_1.png"
+      },
+      {
+        "Include": "Backgrounds\\Layer1_2.png"
+      },
+      {
+        "Include": "Backgrounds\\Layer2_0.png"
+      },
+      {
+        "Include": "Backgrounds\\Layer2_1.png"
+      },
+      {
+        "Include": "Backgrounds\\Layer2_2.png"
+      },
+      {
+        "Include": "Overlays\\you_died.png"
+      },
+      {
+        "Include": "Overlays\\you_lose.png"
+      },
+      {
+        "Include": "Overlays\\you_win.png"
+      },
+      {
+        "Include": "Tiles\\Exit.png"
       },
 	   {
-        "Include": "Tiles\\BlockA10.png",
-        "Importer": "TextureImporter",
-        "Processor": "TextureProcessor"
-      },
-      {
-        "Include": "Tiles\\Platform.png",
-        "Importer": "TextureImporter",
-        "Processor": "TextureProcessor"
-      },
-      {
-        "Include": "Backgrounds\\Layer0_0.png",        
-        "Importer": "TextureImporter",
-        "Processor": "TextureProcessor"
-      },
-      {
-        "Include": "Backgrounds\\Layer0_1.png",        
-        "Importer": "TextureImporter",
-        "Processor": "TextureProcessor"
-      },
-      {
-        "Include": "Backgrounds\\Layer0_2.png",        
-        "Importer": "TextureImporter",
-        "Processor": "TextureProcessor"
-      },
-      {
-        "Include": "Backgrounds\\Layer1_0.png",        
-        "Importer": "TextureImporter",
-        "Processor": "TextureProcessor"
-      },
-      {
-        "Include": "Backgrounds\\Layer1_1.png",        
-        "Importer": "TextureImporter",
-        "Processor": "TextureProcessor"
-      },
-      {
-        "Include": "Backgrounds\\Layer1_2.png",        
-        "Importer": "TextureImporter",
-        "Processor": "TextureProcessor"
-      },
-      {
-        "Include": "Backgrounds\\Layer2_0.png",        
-        "Importer": "TextureImporter",
-        "Processor": "TextureProcessor"
-      },
-      {
-        "Include": "Backgrounds\\Layer2_1.png",        
-        "Importer": "TextureImporter",
-        "Processor": "TextureProcessor"
-      },
-      {
-        "Include": "Backgrounds\\Layer2_2.png",        
-        "Importer": "TextureImporter",
-        "Processor": "TextureProcessor"
-      },
-      {
-        "Include": "Overlays\\you_died.png",       
-        "Importer": "TextureImporter",
-        "Processor": "TextureProcessor"
-      },
-      {
-        "Include": "Overlays\\you_lose.png",
-        "Importer": "TextureImporter",
-        "Processor": "TextureProcessor"
-      },
-      {
-        "Include": "Overlays\\you_win.png",
-        "Importer": "TextureImporter",
-        "Processor": "TextureProcessor"
-      },
-      {
-        "Include": "Tiles\\Exit.png",
-        "Importer": "TextureImporter",
-        "Processor": "TextureProcessor"
-      },
-      {
-        "Include": "Sounds\\ExitReached.wav",
-        "Importer": "WavImporter",
-        "Processor": "SoundEffectProcessor"
-      },
-      {
         "Include": "Sounds\\GemCollected.wav",
         "Importer": "WavImporter",
         "Processor": "SoundEffectProcessor"
       },
       {
-        "Include": "Sounds\\MonsterKilled.wav",
-        "Importer": "WavImporter",
-        "Processor": "SoundEffectProcessor"
+        "Include": "Sounds\\ExitReached.wav"     
+      },     
+      {
+        "Include": "Sounds\\MonsterKilled.wav"    
       },
       {
-        "Include": "Sounds\\Music.ogg",
-        "Importer": "OggImporter",
-        "Processor": "SongProcessor"
+        "Include": "Sounds\\Music.ogg"    
       },
       {
-        "Include": "Sounds\\PlayerFall.wav",
-        "Importer": "WavImporter",
-        "Processor": "SoundEffectProcessor"
+        "Include": "Sounds\\PlayerFall.wav"     
       },
       {
-        "Include": "Sounds\\PlayerJump.wav",
-        "Importer": "WavImporter",
-        "Processor": "SoundEffectProcessor"
+        "Include": "Sounds\\PlayerJump.wav"    
       },
       {
-        "Include": "Sounds\\PlayerKilled.wav",
-        "Importer": "WavImporter",
-        "Processor": "SoundEffectProcessor"
+        "Include": "Sounds\\PlayerKilled.wav"    
       },
       {
-        "Include": "Sounds\\Powerup.wav",
-        "Importer": "WavImporter",
-        "Processor": "SoundEffectProcessor"
+        "Include": "Sounds\\Powerup.wav" 
       },
       {
-        "Include": "Fonts\\Hud.spritefont",
-        "Importer": "FontDescriptionImporter",
-        "Processor": "FontDescriptionProcessor"
+        "Include": "Fonts\\Hud.spritefont"
       }
     ],
     "NoneItems": [
