@@ -8,7 +8,7 @@ Esse projeto reproduz o projeto de exemplo Billboard do XNA 4.0. O projeto origi
 utilizava um processador personalizado para o geração de conteúdo. Reproduzimos aqui
 adicionando um subprojeto `billboard-content-cli`, com os códigos em `ContentPipeline`
 contendo o `main.cpp` e a classe `VegetationProcessor`.
-Extendemos o pipeline do xnpp utilizando esse subprojeto, como normalmente era feito no XNA.
+Estendemos o pipeline do xnpp utilizando esse subprojeto, como normalmente era feito no XNA.
 Para isso, no arquivo gerenciador dos conteúdos adicionamos `"Processor": "VegetationProcessor"` ao
 arquivo `landscape.x`. Ao executar o projeto obtemos um terreno preenchido com vegetação,
 árvores e alguns gatos. A descrição a seguir é da descrição contida no projeto original do XNA 4.0.
