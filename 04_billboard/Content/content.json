@@ -1,8 +1,20 @@
 {
-"ItemGroups": {      
-      "CompileItems": [
-      ],
-      "NoneItems": [
-      ]
-    }
+  "ItemGroups": {
+    "CompileItems": [
+      {
+        "Include": "cat.tga"
+      },
+      {
+        "Include": "grass.tga"
+      },
+      {
+        "Include": "tree.tga"
+      },
+      {
+        "Include": "landscape.x",
+        "Processor": "VegetationProcessor"        
+      }
+    ],
+    "NoneItems": []
+  }
 }
