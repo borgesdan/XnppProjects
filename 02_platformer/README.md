@@ -1,3 +1,7 @@
+<p align="left">
+<img src="imgs/print.png" alt="Resultado esperado">
+</p>
+
 # Sobre
 
 Este é o projeto do jogo de plataforma de exemplo que acompanhava os templates do XNA.

@@ -1,3 +1,7 @@
+<p align="left">
+<img src="imgs/print.png" alt="Resultado esperado">
+</p>
+
 # Sobre
 
 Este projeto demonstra como:

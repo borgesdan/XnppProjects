@@ -1,3 +1,7 @@
+<p align="left">
+<img src="imgs/print.png" alt="Resultado esperado">
+</p>
+
 # Sobre
 Esse é um projeto básico que exibe uma janela padrão do XNA com fundo de cor CornflowerBlue,
 com a classe Game1 e seus métodos Initialize(), Load(), Update() e Draw().
