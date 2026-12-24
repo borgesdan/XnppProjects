@@ -3,9 +3,10 @@
 #include <string>
 #include <vector>
 
-namespace ChaseCameraSample {
+using base = Xna::Game;
 
-    ChaseCameraGame::ChaseCameraGame() : Xna::Game(), graphics_(this, Window(), Services()) {        
+namespace ChaseCameraSample {
+    ChaseCameraGame::ChaseCameraGame() : base(), graphics_(this, Window(), Services()) {        
         graphics_.SupportedOrientations(Xna::DisplayOrientation::Portrait);
 
         Content()->RootDirectory("Content");
@@ -22,14 +23,14 @@ namespace ChaseCameraSample {
     }
 
     void ChaseCameraGame::Initialize() {
-        Xna::Game::Initialize();
-
         ship_ = std::make_unique<Ship>(*GraphicsDevice());
 
         camera_.AspectRatio(GraphicsDevice()->Viewport().AspectRatio());
 
         UpdateCameraChaseTarget();
         camera_.Reset();
+
+        base::Initialize();
     }
 
     void ChaseCameraGame::LoadContent() {
@@ -38,6 +39,8 @@ namespace ChaseCameraSample {
 
         shipModel_ = Content()->Load<Xna::Model>("Ship");
         groundModel_ = Content()->Load<Xna::Model>("Ground");
+
+        base::LoadContent();
     }
 
     void ChaseCameraGame::Update(Xna::GameTime& gameTime) {
@@ -82,7 +85,7 @@ namespace ChaseCameraSample {
         else
             camera_.Reset();
 
-        Xna::Game::Update(gameTime);
+        base::Update(gameTime);
     }
 
     void ChaseCameraGame::UpdateCameraChaseTarget() {
@@ -105,7 +108,7 @@ namespace ChaseCameraSample {
 
         DrawOverlayText();
 
-        Xna::Game::Draw(gameTime);
+        base::Draw(gameTime);
     }
 
     void ChaseCameraGame::DrawModel(const Xna::Model& model, const Xna::Matrix& world) {

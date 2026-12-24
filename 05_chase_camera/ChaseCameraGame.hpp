@@ -8,7 +8,7 @@
 
 namespace ChaseCameraSample {
 
-    class ChaseCameraGame : public Xna::Game {
+    class ChaseCameraGame : public Xna::Game {        
     public:
         ChaseCameraGame();
 
@@ -40,9 +40,7 @@ namespace ChaseCameraSample {
         Xna::Model shipModel_;
         Xna::Model groundModel_;
 
-        bool cameraSpringEnabled_ = true;
-
-        using base = Xna::Game();
+        bool cameraSpringEnabled_ = true;        
     };
 
 } // namespace ChaseCameraSample
