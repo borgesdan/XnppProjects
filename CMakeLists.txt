@@ -12,6 +12,7 @@ option(BUILD_BLANK "Build blank project" ON)
 option(BUILD_PLATFORMER "Build platformer project" ON)
 option(BUILD_AIMING "Build aiming project" ON)
 option(BUILD_BILLBOARD "Build billboard project" ON)
+option(BUILD_CHASECAMERA "Build chase camera project" ON)
 
 if (BUILD_BLANK)
 	add_subdirectory("01_blank_project")
@@ -27,4 +28,8 @@ endif()
 
 if (BUILD_BILLBOARD)
 	add_subdirectory("04_billboard")
+endif()
+
+if (BUILD_CHASECAMERA)
+	add_subdirectory("05_chase_camera")
 endif()

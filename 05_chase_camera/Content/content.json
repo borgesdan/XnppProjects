@@ -1,0 +1,23 @@
+{
+  "ItemGroups": {
+    "CompileItems": [
+      {
+        "Include": "Checker.bmp"
+      },
+      {
+        "Include": "gameFont.spritefont"
+      },
+      {
+        "Include": "Ground.x"
+      },
+      {
+        "Include": "Ship.fbx"
+      },
+      {
+        "Include": "ShipDiffuse.tga"
+      }
+    ],
+    "NoneItems": [
+    ]
+  }
+}
